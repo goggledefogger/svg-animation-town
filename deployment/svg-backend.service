@@ -5,6 +5,10 @@ After=network.target
 [Service]
 User=dannybauman
 WorkingDirectory=/home/dannybauman/svg-animation-town/backend/
+# Required so the tightened CORS default does not block the production frontend.
+# dotenv does not override vars already in the environment, so this takes
+# precedence over backend/.env; edit here to change the allowed origin.
+Environment=CORS_ORIGIN=https://svg.roytown.net
 ExecStart=/bin/bash -c 'source $HOME/.nvm/nvm.sh && nvm use stable && npm start'
 Restart=on-failure
 StandardOutput=append:/var/log/svg-backend.log
