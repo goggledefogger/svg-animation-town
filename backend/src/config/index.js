@@ -92,7 +92,12 @@ const config = {
   gemini: googleConfig,
   aiProvider: normalizedProvider,
   cors: {
-    origin: process.env.CORS_ORIGIN || '*',
+    // Fail closed: the backend proxies paid, unauthenticated AI endpoints, so a
+    // wildcard would let any site drive them from a victim's browser. Set
+    // CORS_ORIGIN (comma-separated) in production; unset only allows localhost dev.
+    origin: process.env.CORS_ORIGIN
+      ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim())
+      : [/^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/],
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
   },
   defaults: {
